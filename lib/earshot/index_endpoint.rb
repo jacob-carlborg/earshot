@@ -1,7 +1,7 @@
 require "rack"
 
 class Earshot::IndexEndpoint
-  HEADERS = { "content-type" => "text/html; charset=utf-8" }.freeze
+  HEADERS = {"content-type" => "text/html; charset=utf-8"}.freeze
   PATHS = ["", "/"].freeze
 
   def initialize(catalog:)

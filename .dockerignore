@@ -1,6 +1,7 @@
+.bundle
 .git
+.github
 dist
+docs
 spec
 tmp
-.bundle
-.bundle

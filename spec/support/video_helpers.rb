@@ -2,7 +2,7 @@ require "fileutils"
 
 module VideoHelpers
   def build_video(relative_path: "show/episode.mkv", size: 100,
-                  modified_at: Time.now - 3600)
+    modified_at: Time.now - 3600)
     Earshot::Video.new(
       path: "/videos/#{relative_path}", relative_path:, size:, modified_at:
     )

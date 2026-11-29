@@ -6,7 +6,7 @@ mkdir -p dist
 
 docker buildx build \
   --platform linux/amd64 \
-  --tag earshot:latest \
+  --tag ghcr.io/jacob-carlborg/earshot:latest \
   --output type=docker,dest=dist/earshot-amd64.tar \
   .
 

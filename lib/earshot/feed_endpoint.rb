@@ -1,7 +1,7 @@
 require "rack"
 
 class Earshot::FeedEndpoint
-  HEADERS = { "content-type" => "application/rss+xml; charset=utf-8" }.freeze
+  HEADERS = {"content-type" => "application/rss+xml; charset=utf-8"}.freeze
 
   def initialize(catalog:)
     @catalog = catalog

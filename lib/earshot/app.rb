@@ -1,7 +1,7 @@
 require "rack"
 
 class Earshot::App
-  AUDIO_HEADERS = { "content-type" => "audio/x-m4a" }.freeze
+  AUDIO_HEADERS = {"content-type" => "audio/x-m4a"}.freeze
 
   def self.build(catalog:, audio_directory:, logger:)
     Rack::Builder.new do

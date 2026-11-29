@@ -9,16 +9,16 @@ class Earshot::Library
 
   def shows
     videos.group_by(&:directory)
-          .map { |directory, videos| Earshot::Show.new(directory:, videos:) }
-          .sort_by(&:title)
+      .map { |directory, videos| Earshot::Show.new(directory:, videos:) }
+      .sort_by(&:title)
   end
 
   def show(directory) = shows.find { it.directory == directory }
 
   def videos
     Dir.glob("**/*", base: root)
-       .select { video?(it) }
-       .map { build_video(it) }
+      .select { video?(it) }
+      .map { build_video(it) }
   end
 
   private

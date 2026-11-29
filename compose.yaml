@@ -1,6 +1,7 @@
+---
 services:
   earshot:
-    image: earshot:latest
+    image: ghcr.io/jacob-carlborg/earshot:latest
     restart: unless-stopped
     ports:
       - "8765:8765"

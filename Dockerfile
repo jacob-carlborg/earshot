@@ -1,11 +1,9 @@
-FROM ruby:4.0.10-slim AS base
-ENV BUNDLE_WITHOUT=test
+FROM ruby:4.0.10-alpine AS base
+ENV BUNDLE_WITHOUT=development:test
 
 FROM base AS build
 
-RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential \
- && rm -rf /var/lib/apt/lists/*
+RUN apk add --no-cache build-base
 
 WORKDIR /app
 COPY Gemfile Gemfile.lock ./
@@ -13,10 +11,8 @@ RUN bundle install --jobs 4
 
 FROM base
 
-RUN apt-get update \
- && apt-get install -y --no-install-recommends ffmpeg \
- && rm -rf /var/lib/apt/lists/* \
- && useradd --create-home --uid 1000 app \
+RUN apk add --no-cache ffmpeg \
+ && adduser -D -u 1000 app \
  && mkdir /cache \
  && chown app:app /cache
 

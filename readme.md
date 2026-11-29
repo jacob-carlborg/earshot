@@ -6,6 +6,10 @@
 
 <p align="center">Listen to your videos as podcasts, anywhere in the house.</p>
 
+<p align="center">
+  <a href="https://github.com/jacob-carlborg/earshot/actions/workflows/ci.yml"><img src="https://github.com/jacob-carlborg/earshot/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+</p>
+
 Earshot serves the videos in a folder as podcast feeds for Apple Podcasts on the
 local network. Each folder becomes a show; videos directly in the top folder
 go into a show called "Unsorted".
@@ -27,30 +31,32 @@ copying.
 
 ## Deploying to a QNAP NAS
 
-1. Build the image (x86-64):
-
-   ```sh
-   bin/build-image
-   ```
-
-   This writes `dist/earshot-amd64.tar`.
-
-2. In Container Station, open **Images → Import** and import
-   `dist/earshot-amd64.tar`.
-
-3. In Container Station, open **Applications → Create** and paste
+1. In Container Station, open **Applications → Create** and paste
    [`compose.yaml`](compose.yaml). Change the left side of the `/videos`
    volume, `/share/Multimedia/Podcasts`, to the folder holding your videos
    as seen from the NAS. A shared folder named `Videos` is at
    `/share/Videos`.
 
-4. On the iPhone, open `http://<nas-address>:8765/` in Safari, using the
+2. On the iPhone, open `http://<nas-address>:8765/` in Safari, using the
    NAS's hostname or IP address, and tap a show to add it to Podcasts. If
    tapping doesn't open Podcasts, copy the show's URL and use
    **Library → ⋯ → Follow a Show by URL**. If iOS asks for access to the
    local network, allow it.
 
-To update, rebuild, import the new tarball, and recreate the application.
+The image, `ghcr.io/jacob-carlborg/earshot`, is published for `linux/amd64`
+and `linux/arm64`. To update, recreate the application so it pulls the latest
+image.
+
+### Building the image yourself
+
+To deploy without pulling from the registry, build an x86-64 image tarball:
+
+```sh
+bin/build-image
+```
+
+This writes `dist/earshot-amd64.tar`. In Container Station, import it with
+**Images → Import** before creating the application.
 
 ## Configuration
 
@@ -77,9 +83,80 @@ Requires Ruby 4.0 and ffmpeg.
 
 ```sh
 bundle install
-bundle exec rspec
+bundle exec rake
 VIDEOS_DIR=/path/to/videos CACHE_DIR=tmp/cache bundle exec puma -C config/puma.rb
 ```
+
+`rake` runs the specs and [Standard]. Run `bundle exec standardrb --fix` to
+fix style offenses.
+
+## Contributing
+
+### Changelog
+
+The changelog is maintained in the [changelog.md](changelog.md) file, following
+the [Keep a Changelog] format. The changelog is updated incrementally. That is,
+for every new feature or bugfix, add an entry to the changelog under the
+[Unreleased] section using an appropriate sub header (`Added`, `Changed`,
+`Deprecated`, `Removed`, `Fixed`, or `Security`).
+
+Entries under these sub headers determine the semantic version bump when the
+next release is cut with [relog].
+
+### GitHub Actions
+
+The actions used by the workflows are locked to verified commits in
+[`.github/workflows/actions.lock`](.github/workflows/actions.lock). After adding
+a workflow or changing a `uses:` line, regenerate the lockfile with
+[gh-actions-lock] and commit it together with the workflow:
+
+```
+gh actions-lock
+```
+
+### Creating a Release
+
+Releases are cut with [relog], driven by the [Unreleased] section of
+`changelog.md`. relog derives the next version from the sub headers under
+[Unreleased]:
+
+* `### Fixed` only → patch bump
+* `### Added`, `### Changed`, `### Deprecated` → minor bump
+* `### Removed` (or "Breaking" anywhere in the section) → major bump
+
+To cut a release, from a clean `master` working tree, run:
+
+```
+relog
+```
+
+To preview the changes without modifying anything:
+
+```
+relog --dry-run
+```
+
+To override the auto-detected version:
+
+```
+relog X.Y.Z
+```
+
+relog rewrites the changelog, commits the result, creates an annotated `vX.Y.Z`
+tag, and prompts before pushing. Pushing the `vX.Y.Z` tag triggers the GitHub
+Actions workflow defined in
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml), which runs the checks,
+publishes the Docker image to the GitHub Container Registry as
+`ghcr.io/jacob-carlborg/earshot` (tagged `X.Y.Z`, `X.Y`, `X` and `latest`),
+and, in the "Create Release" step, creates a draft GitHub release using the
+newly added changelog section as the release notes. Review the draft release
+on GitHub and publish it.
+
+[Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
+[relog]: https://github.com/jacob-carlborg/relog
+[gh-actions-lock]: https://github.com/github/gh-actions-lock
+[Standard]: https://github.com/standardrb/standard
+[Unreleased]: https://github.com/jacob-carlborg/earshot/blob/master/changelog.md#unreleased
 
 ## License
 

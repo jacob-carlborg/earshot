@@ -9,9 +9,9 @@ class Earshot::Catalog
 
   def episodes(show)
     show.videos
-        .filter_map { cache.episode(it) }
-        .sort_by(&:published_at)
-        .reverse
+      .filter_map { cache.episode(it) }
+      .sort_by(&:published_at)
+      .reverse
   end
 
   private

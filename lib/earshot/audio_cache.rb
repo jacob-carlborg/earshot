@@ -1,6 +1,5 @@
 require "fileutils"
 require "json"
-require "set"
 require "time"
 
 class Earshot::AudioCache
@@ -33,8 +32,8 @@ class Earshot::AudioCache
   def prune(videos)
     keys = videos.to_set(&:key)
     Dir.children(directory)
-       .reject { keys.include?(it.split(".").first) }
-       .each { File.delete(File.join(directory, it)) }
+      .reject { keys.include?(it.split(".").first) }
+      .each { File.delete(File.join(directory, it)) }
   end
 
   private

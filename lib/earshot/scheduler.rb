@@ -16,7 +16,7 @@ class Earshot::Scheduler
 
   def run_once
     task.call
-  rescue StandardError => e
+  rescue => e
     logger.error("#{e.class}: #{e.message}")
   end
 

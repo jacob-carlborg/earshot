@@ -10,19 +10,22 @@ RSpec.describe Earshot::AudioExtractor do
     )
   end
 
+  def command(*codec_arguments)
+    %w[ffmpeg -nostdin -v error -y -i in.mkv -map 0:a:0 -vn -sn -dn] +
+      codec_arguments + %w[-movflags +faststart out.m4a]
+  end
+
   it "copies AAC audio without re-encoding" do
     extract("aac")
 
     expect(runner).to have_received(:call)
-      .with("ffmpeg", *%w[-nostdin -v error -y -i in.mkv -map 0:a:0 -vn -sn -dn],
-            "-c:a", "copy", "-movflags", "+faststart", "out.m4a")
+      .with(*command("-c:a", "copy"))
   end
 
   it "encodes other audio to AAC" do
     extract("opus")
 
     expect(runner).to have_received(:call)
-      .with("ffmpeg", *%w[-nostdin -v error -y -i in.mkv -map 0:a:0 -vn -sn -dn],
-            "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", "out.m4a")
+      .with(*command("-c:a", "aac", "-b:a", "128k"))
   end
 end
