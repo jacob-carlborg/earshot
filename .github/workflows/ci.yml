@@ -91,7 +91,7 @@ jobs:
         uses: github/gh-actions-lock@verify/v0.5.1
 
   docker:
-    needs: [test, standard, yamllint, actions-lock]
+    needs: [test, standard]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -113,7 +113,7 @@ jobs:
 
   release:
     if: github.ref_type == 'tag'
-    needs: docker
+    needs: [docker, yamllint, actions-lock]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
