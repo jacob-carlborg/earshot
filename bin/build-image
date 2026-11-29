@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+mkdir -p dist
+
+docker buildx build \
+  --platform linux/amd64 \
+  --tag earshot:latest \
+  --output type=docker,dest=dist/earshot-amd64.tar \
+  .
+
+echo "Built dist/earshot-amd64.tar"

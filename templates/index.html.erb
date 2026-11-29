@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earshot</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, system-ui, sans-serif; line-height: 1.4;
+           max-width: 40rem; margin: 0 auto; padding: 1rem; }
+    li { margin-bottom: 1.25rem; }
+    a { font-size: 1.15rem; }
+    code { display: block; word-break: break-all; font-size: 0.85rem;
+           user-select: all; -webkit-user-select: all; }
+  </style>
+</head>
+<body>
+  <h1>Earshot</h1>
+  <p>Tap a show to open it in Podcasts. If that doesn't work, copy its URL
+     and use Library → ⋯ → Follow a Show by URL.</p>
+<% if shows.empty? -%>
+  <p>No videos found yet.</p>
+<% end -%>
+  <ul>
+<% shows.each do |show| -%>
+    <li>
+      <a href="<%= h subscribe_url(show) %>"><%= h show.title %></a>
+      <code><%= h feed_url(show) %></code>
+    </li>
+<% end -%>
+  </ul>
+</body>
+</html>

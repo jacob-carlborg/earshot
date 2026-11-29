@@ -1,0 +1,12 @@
+services:
+  earshot:
+    image: earshot:latest
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - /share/Multimedia/Podcasts:/videos:ro
+      - earshot-cache:/cache
+
+volumes:
+  earshot-cache:

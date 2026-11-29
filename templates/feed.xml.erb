@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title><%= h show.title %></title>
+    <link><%= h base_url %>/</link>
+    <description><%= h show.title %></description>
+    <language>en</language>
+    <itunes:author>Earshot</itunes:author>
+    <itunes:explicit>false</itunes:explicit>
+<% episodes.each do |episode| -%>
+    <item>
+      <title><%= h episode.title %></title>
+      <description><%= h episode.description %></description>
+      <guid isPermaLink="false"><%= h episode.guid %></guid>
+      <pubDate><%= episode.published_at.rfc2822 %></pubDate>
+      <enclosure url="<%= h audio_url(episode) %>" length="<%= episode.audio_size %>" type="audio/x-m4a"/>
+      <itunes:duration><%= episode.duration %></itunes:duration>
+    </item>
+<% end -%>
+  </channel>
+</rss>
