@@ -6,14 +6,19 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
-        - 'docker/login-action@v4.8.0'
-        - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-qemu-action@v4.4.0'
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'kirillplatonov/action-standard@v1.0.1'
         - 'reviewdog/action-yamllint@v1.26.0'
         - 'ruby/setup-ruby@v1.345.0'
+    '.github/workflows/publish-image.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'docker/build-push-action@v7.4.0'
+        - 'docker/login-action@v4.8.0'
+        - 'docker/metadata-action@v6.2.0'
+        - 'docker/setup-buildx-action@v4.4.1'
+        - 'docker/setup-qemu-action@v4.4.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'

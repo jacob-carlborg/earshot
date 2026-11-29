@@ -146,11 +146,12 @@ relog rewrites the changelog, commits the result, creates an annotated `vX.Y.Z`
 tag, and prompts before pushing. Pushing the `vX.Y.Z` tag triggers the GitHub
 Actions workflow defined in
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml), which runs the checks,
-publishes the Docker image to the GitHub Container Registry as
-`ghcr.io/jacob-carlborg/earshot` (tagged `X.Y.Z`, `X.Y`, `X` and `latest`),
-and, in the "Create Release" step, creates a draft GitHub release using the
-newly added changelog section as the release notes. Review the draft release
-on GitHub and publish it.
+builds the Docker image, and, in the "Create Release" step, creates a draft
+GitHub release using the newly added changelog section as the release notes.
+Review the draft release on GitHub and publish it. Publishing the release
+triggers [`.github/workflows/publish-image.yml`](.github/workflows/publish-image.yml),
+which publishes the Docker image to the GitHub Container Registry as
+`ghcr.io/jacob-carlborg/earshot`, tagged `X.Y.Z`, `X.Y`, `X` and `latest`.
 
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [relog]: https://github.com/jacob-carlborg/relog
