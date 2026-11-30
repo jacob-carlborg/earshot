@@ -21,7 +21,8 @@ COPY --from=build /usr/local/bundle /usr/local/bundle
 COPY . .
 
 USER app
-ENV VIDEOS_DIR=/videos CACHE_DIR=/cache PORT=8765 SCAN_INTERVAL=60
+ENV RACK_ENV=production VIDEOS_DIR=/videos CACHE_DIR=/cache PORT=8765 \
+    SCAN_INTERVAL=60
 EXPOSE 8765
 VOLUME /cache
 
