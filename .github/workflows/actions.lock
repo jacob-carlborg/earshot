@@ -11,7 +11,7 @@ workflows:
         - 'github/gh-actions-lock@verify/v0.5.1'
         - 'kirillplatonov/action-standard@v1.0.1'
         - 'reviewdog/action-yamllint@v1.26.0'
-        - 'ruby/setup-ruby@v1.345.0'
+        - 'ruby/setup-ruby@v1.347.0'
     '.github/workflows/publish-image.yml':
         - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
@@ -65,8 +65,8 @@ dependencies:
         commit: 'sha1-020fba38ce9fed550c704d933aeeb7d6360f7d47'
         owner_id: 48765237
         repo_id: 233270440
-    'ruby/setup-ruby@v1.345.0':
-        ref: 'v1.345.0'
-        commit: 'sha1-145243922b4465b78e04dd66294782c7de45901f'
+    'ruby/setup-ruby@v1.347.0':
+        ref: 'v1.347.0'
+        commit: 'sha1-dded702b094698505298fa97dd589e6cd7f0db38'
         owner_id: 210414
         repo_id: 231208785
