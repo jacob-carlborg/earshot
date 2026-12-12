@@ -57,8 +57,9 @@ once Podcasts refreshes the show, though it may take a while.
    local network, allow it.
 
 The image, `ghcr.io/jacob-carlborg/earshot`, is published for `linux/amd64`
-and `linux/arm64`. To update, recreate the application so it pulls the latest
-image.
+and `linux/arm64`. To update, recreate the application: it pulls the latest
+image every time it's created. Restarting the container isn't enough, since it
+keeps running the image it was created from.
 
 ### Building the image yourself
 
@@ -69,7 +70,9 @@ bin/build-image
 ```
 
 This writes `dist/earshot-amd64.tar`. In Container Station, import it with
-**Images → Import** before creating the application.
+**Images → Import** before creating the application, and remove the
+`pull_policy: always` line from `compose.yaml` so the imported image isn't
+replaced by the one from the registry.
 
 ## Configuration
 

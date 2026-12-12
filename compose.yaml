@@ -2,6 +2,7 @@
 services:
   earshot:
     image: ghcr.io/jacob-carlborg/earshot:latest
+    pull_policy: always
     restart: unless-stopped
     ports:
       - "8765:8765"
