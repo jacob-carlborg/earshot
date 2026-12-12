@@ -1,5 +1,5 @@
 RSpec.describe Earshot::FeedPath do
-  def show(directory) = Earshot::Show.new(directory:, videos: [])
+  def show(directory) = Earshot::Show.new(directory:, videos: [], artwork: nil)
 
   it "builds the root show's path" do
     expect(described_class.for(show("."))).to eq("/shows/feed.xml")

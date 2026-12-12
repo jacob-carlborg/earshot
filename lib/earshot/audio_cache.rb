@@ -31,14 +31,20 @@ class Earshot::AudioCache
 
   def prune(videos)
     keys = videos.to_set(&:key)
-    Dir.children(directory)
-      .reject { keys.include?(it.split(".").first) }
-      .each { File.delete(File.join(directory, it)) }
+    files
+      .reject { keys.include?(File.basename(it).split(".").first) }
+      .each { File.delete(it) }
   end
 
   private
 
   attr_reader :directory
+
+  def files
+    Dir.children(directory)
+      .map { File.join(directory, it) }
+      .select { File.file?(it) }
+  end
 
   def path(video, extension) = File.join(directory, "#{video.key}.#{extension}")
   def metadata_path(video) = path(video, "json")

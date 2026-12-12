@@ -31,3 +31,23 @@ RSpec.describe Earshot::Episode do
     expect(episode(video:).guid).to eq("s/Name.mkv")
   end
 end
+
+RSpec.describe Earshot::Episode, "#artwork" do
+  def episode(video) = described_class.new(
+    video:, metadata: build_metadata(duration: 60.0),
+    audio_filename: "abc.m4a", audio_size: 1
+  )
+
+  it "uses the picture next to the video" do
+    picture = build_picture(path: "/videos/s/Name.jpg")
+
+    expect(episode(build_video(picture:)).artwork).to eq(picture)
+  end
+
+  it "falls back to a frame from the video" do
+    video = build_video
+
+    expect(episode(video).artwork)
+      .to eq(Earshot::VideoFrame.new(video:, duration: 60.0))
+  end
+end

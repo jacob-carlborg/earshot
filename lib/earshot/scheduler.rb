@@ -1,6 +1,6 @@
 class Earshot::Scheduler
-  def initialize(task:, interval:, logger:)
-    @task = task
+  def initialize(tasks:, interval:, logger:)
+    @tasks = tasks
     @interval = interval
     @logger = logger
   end
@@ -14,15 +14,17 @@ class Earshot::Scheduler
     end
   end
 
-  def run_once
+  def run_once = tasks.each { run(it) }
+
+  private
+
+  attr_reader :tasks
+  attr_reader :interval
+  attr_reader :logger
+
+  def run(task)
     task.call
   rescue => e
     logger.error("#{e.class}: #{e.message}")
   end
-
-  private
-
-  attr_reader :task
-  attr_reader :interval
-  attr_reader :logger
 end

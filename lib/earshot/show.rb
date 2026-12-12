@@ -1,4 +1,4 @@
-Earshot::Show = Data.define(:directory, :videos) do
+Earshot::Show = Data.define(:directory, :videos, :artwork) do
   def self.root_directory = "."
 
   def self.directory_for(segments)

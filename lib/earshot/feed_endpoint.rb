@@ -3,8 +3,9 @@ require "rack"
 class Earshot::FeedEndpoint
   HEADERS = {"content-type" => "application/rss+xml; charset=utf-8"}.freeze
 
-  def initialize(catalog:)
+  def initialize(catalog:, artwork_cache:)
     @catalog = catalog
+    @artwork_cache = artwork_cache
   end
 
   def call(env)
@@ -18,9 +19,10 @@ class Earshot::FeedEndpoint
   private
 
   attr_reader :catalog
+  attr_reader :artwork_cache
 
   def render(show, base_url)
     episodes = catalog.episodes(show)
-    Earshot::Feed.new(show:, episodes:, base_url:).render
+    Earshot::Feed.new(show:, episodes:, base_url:, artwork_cache:).render
   end
 end

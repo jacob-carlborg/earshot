@@ -1,11 +1,14 @@
 RSpec.describe Earshot::App do
   let(:videos_root) { Dir.mktmpdir }
   let(:cache_directory) { Dir.mktmpdir }
+  let(:artwork_directory) { Dir.mktmpdir }
   let(:library) { Earshot::Library.new(root: videos_root) }
   let(:cache) { Earshot::AudioCache.new(directory: cache_directory) }
+  let(:artwork_cache) { Earshot::ArtworkCache.new(directory: artwork_directory) }
   let(:request) do
     app = described_class.build(
       catalog: Earshot::Catalog.new(library:, cache:),
+      artwork_cache:,
       audio_directory: cache_directory,
       logger: Logger.new(log)
     )
@@ -22,7 +25,10 @@ RSpec.describe Earshot::App do
     end
   end
 
-  after { [videos_root, cache_directory].each { FileUtils.remove_entry(it) } }
+  after do
+    [videos_root, cache_directory, artwork_directory]
+      .each { FileUtils.remove_entry(it) }
+  end
 
   def get(path, **) = request.get(path, "HTTP_HOST" => "nas:8765", **)
 
@@ -50,6 +56,20 @@ RSpec.describe Earshot::App do
     expect(response.status).to eq(206)
     expect(response.content_type).to eq("audio/x-m4a")
     expect(response.body).to eq("234")
+  end
+
+  it "serves the show's artwork", :aggregate_failures do
+    show = library.show("My Talks")
+    artwork_cache.store(show.artwork) { File.write(it, "jpeg") }
+    url = REXML::XPath.first(
+      REXML::Document.new(get("/shows/My%20Talks/feed.xml").body),
+      "//channel/itunes:image"
+    ).attributes["href"]
+
+    response = get(URI(url).path)
+
+    expect(response.content_type).to eq("image/jpeg")
+    expect(response.body).to eq("jpeg")
   end
 
   it "responds with not found for unknown shows", :aggregate_failures do

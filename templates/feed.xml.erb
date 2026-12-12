@@ -7,6 +7,9 @@
     <language>en</language>
     <itunes:author>Earshot</itunes:author>
     <itunes:explicit>false</itunes:explicit>
+<% if (url = artwork_url(show.artwork)) -%>
+    <itunes:image href="<%= h url %>"/>
+<% end -%>
 <% episodes.each do |episode| -%>
     <item>
       <title><%= h episode.title %></title>
@@ -15,6 +18,9 @@
       <pubDate><%= episode.published_at.rfc2822 %></pubDate>
       <enclosure url="<%= h audio_url(episode) %>" length="<%= episode.audio_size %>" type="audio/x-m4a"/>
       <itunes:duration><%= episode.duration %></itunes:duration>
+<% if (url = artwork_url(episode.artwork)) -%>
+      <itunes:image href="<%= h url %>"/>
+<% end -%>
     </item>
 <% end -%>
   </channel>

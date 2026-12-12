@@ -1,23 +1,12 @@
 RSpec.describe Earshot::Video do
-  describe "#key" do
-    it "is stable for the same file" do
-      expect(build_video.key).to eq(build_video.key)
-    end
+  it "is identified by its file" do
+    file = build_file(relative_path: "show/My Episode.mkv")
+    video = described_class.new(file:, picture: nil)
 
-    it "changes when the file is replaced", :aggregate_failures do
-      video = build_video(size: 100, modified_at: Time.at(1000))
-
-      expect(build_video(size: 200, modified_at: Time.at(1000)).key)
-        .not_to eq(video.key)
-      expect(build_video(size: 100, modified_at: Time.at(2000)).key)
-        .not_to eq(video.key)
-    end
-  end
-
-  it "uses the file name without extension as default title" do
-    video = build_video(relative_path: "show/My Episode.mkv")
-
-    expect(video.default_title).to eq("My Episode")
+    expect(video).to have_attributes(
+      key: file.key, path: file.path, relative_path: "show/My Episode.mkv",
+      directory: "show", default_title: "My Episode"
+    )
   end
 
   describe "#settled?" do

@@ -29,6 +29,19 @@ when present, otherwise from the file name and modification time. Videos
 modified in the last two minutes are left alone until they've finished
 copying.
 
+### Artwork
+
+Each episode's artwork is a frame from a tenth of the way into the video. To
+use a picture instead, put a JPEG or PNG with the same name next to the video,
+for example `My Talk.jpg` next to `My Talk.mkv`. A show's artwork is
+`cover.jpg` (or `.jpeg` or `.png`, in upper or lower case) in its folder, or
+the Earshot logo when there is none; the cover for "Unsorted" goes in the top
+folder. Pictures are cropped to a square from the center and scaled to
+1400×1400.
+
+Podcasts caches artwork. A replaced picture gets a new URL, so it shows up
+once Podcasts refreshes the show, though it may take a while.
+
 ## Deploying to a QNAP NAS
 
 1. In Container Station, open **Applications → Create** and paste

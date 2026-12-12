@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Artwork for shows and episodes: a frame from the video or a picture next to
+    it, and `cover.jpg` in a show's folder
+
 ### Fixed
 - Run the Docker image in the `production` environment
 

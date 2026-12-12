@@ -14,6 +14,10 @@ class Earshot::Catalog
       .reverse
   end
 
+  def artworks
+    shows.flat_map { [it.artwork, *episodes(it).map(&:artwork)] }
+  end
+
   private
 
   attr_reader :library

@@ -1,11 +1,19 @@
 require "fileutils"
 
 module VideoHelpers
-  def build_video(relative_path: "show/episode.mkv", size: 100,
+  def build_file(relative_path: "show/episode.mkv", size: 100,
     modified_at: Time.now - 3600)
-    Earshot::Video.new(
+    Earshot::LibraryFile.new(
       path: "/videos/#{relative_path}", relative_path:, size:, modified_at:
     )
+  end
+
+  def build_video(picture: nil, **file_attributes)
+    Earshot::Video.new(file: build_file(**file_attributes), picture:)
+  end
+
+  def build_picture(path: "/videos/show/cover.jpg")
+    Earshot::Picture.new(path:, key: Digest::SHA256.hexdigest(path)[0, 24])
   end
 
   def build_metadata(**attributes)

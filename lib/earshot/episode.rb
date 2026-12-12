@@ -6,4 +6,9 @@ Earshot::Episode = Data.define(
   def description = metadata.description || title
   def published_at = metadata.published_at || video.modified_at
   def duration = metadata.duration.to_f.round
+
+  def artwork
+    video.picture ||
+      Earshot::VideoFrame.new(video:, duration: metadata.duration.to_f)
+  end
 end

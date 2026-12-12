@@ -41,4 +41,12 @@ RSpec.describe Earshot::AudioCache do
     expect(cache).not_to be_cached(removed)
     expect(Dir.children(directory)).to all(start_with(kept.key))
   end
+
+  it "leaves directories alone when pruning" do
+    Dir.mkdir(File.join(directory, "artwork"))
+
+    cache.prune([])
+
+    expect(Dir.children(directory)).to eq(["artwork"])
+  end
 end
