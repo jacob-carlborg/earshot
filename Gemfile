@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 gem "logger", "~> 1.7"
-gem "puma", "~> 8.1"
+gem "puma", "~> 8.2"
 gem "rack", "~> 3.2"
 gem "zeitwerk", "~> 2.8"
 
