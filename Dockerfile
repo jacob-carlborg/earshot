@@ -1,4 +1,4 @@
-FROM ruby:4.0.10-alpine AS base
+FROM ruby:4.1.0-alpine AS base
 ENV BUNDLE_WITHOUT=development:test
 
 FROM base AS build
